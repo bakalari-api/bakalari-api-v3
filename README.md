@@ -18,6 +18,7 @@ Všechny požadavky POST s tělem (body) musí navíc obsahovat hlavičku `Conte
 
 ## Aplikace postavené na Bakaláři API verze 3
 
+* BakaLite – jednoduchý klient s vylepšeným rozhraním. Nabízí téměř všechny funkce oficiální aplikace, podporuje offline režim a lze jej nainstalovat jako PWA: [Web](https://baka.ttomf.cc), [GitHub](https://github.com/ttomf/bakalite)
 * Průměr Známek – aplikace pro výpočet váženého průměru s možností předvídání známek (funkční offline): [Průměr Známek na Google Play](https://play.google.com/store/apps/details?id=cz.fely.weightedaverage)
 * Lepší Rozvrh – rychlejší klient pro rozvrh (funguje i offline). [Google Play](https://play.google.com/store/apps/details?id=cz.vitskalicky.lepsirozvrh&utm_source=bakalari-api), [GitLab](https://gitlab.com/vitSkalicky/lepsi-rozvrh/)
 * Pain - další "lepší rozvrh", ale na míru jen pro pár škol: [Web](https://pain.qery.cz), [GitHub](https://github.com/czQery/pain)
