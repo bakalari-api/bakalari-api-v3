@@ -114,7 +114,7 @@ API ```3.14.0```
 }
 ```
 
-
+UserType je enum s: "controller",parents", "student", "teacher"
 
 ### Význam ```CampaignCategoryCode```
 
