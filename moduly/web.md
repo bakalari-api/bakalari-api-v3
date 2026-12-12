@@ -13,12 +13,12 @@ GET /api/3/webmodule
 Možnosti spolupráce webové verze s aplikací
 
 ```200 OK```
-``` json
+``` jsonc
 {
    "WebModules":[
       {
          "IconId":"dokumenty",
-         "SubMenu":null,
+         "SubMenu":[],
          "Url":"next/dokumentyPrehled.aspx",
          "Name":"Dokumenty"
       },
@@ -27,7 +27,18 @@ Možnosti spolupráce webové verze s aplikací
          "SubMenu":null,
          "Url":"next/TeachingResources.aspx",
          "Name":"Výukové zdroje"
-      }    
+      },
+      {
+         "IconId":"potvrzeni",
+         "SubMenu":[
+            {
+                "Name": "Submenu item",
+                "Url":"test/index.html"
+            }         
+         ],
+         "Url":null,
+         "Name":"Menu"
+      }     
    ],
    "Dashboard":{
       "IconId":null,
@@ -38,6 +49,8 @@ Možnosti spolupráce webové verze s aplikací
 }
 ```
 
+IconId má tyto možnosti:  "akademie", "ankety", "dokumenty", "druzina", "potvrzeni", "vyukoveZdroje", "webovyModul"
+SubMenu je list s objektem (Name: String, Url: String)
 
 
 ## Přihlášení do prohlížeče přes token
