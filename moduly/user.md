@@ -115,6 +115,10 @@ API ```3.14.0```
 ```
 
 UserType je enum s: "controller",parents", "student", "teacher"
+SchoolType je nullable enum: 
+```jsonc
+["BasicArtSchool", "BasicPracticalSchool", "BasicSchool", "BasicSpecialSchool", "BoardingHouse", "ChildrensHome", "Club", "Conservatory", "EconomicSection", "Gymnasium", "HigerProfessionalSchool", "Kindergarten", "OtherSchool", "OtherType", "PracticalSchool", "SchoolCanteen", "SchoolClub", "SchoolService", "SecondarySchool", "SecondaryVocationalSchool", "SportGymnasium", "SuperiorOrganization", "TechnicalSchool", "University", "Unknown", "VocationalSchool"]
+```
 
 ### Význam ```CampaignCategoryCode```
 
