@@ -50,20 +50,37 @@ POST /api/3/classbook/$ID
 
 `$ID` je identifikátor záznamu třídní knihy a musí odpovídat poli `Id` v těle požadavku.
 
-```json
+```jsonc
 {
   "Id": "2026092207AA",
   "LessonId": "20260922070700045",
   "ClassBookLevel": "SecondLevel",
-  "Label": "1",
-  "Notice": "",
-  "PrivateNotice": "",
-  "Tags": [],
-  "Theme": "Ukázkové téma",
-  "WeekTheme": "",
-  "Groups": [{"Id": "AA", "ClassId": "1A"}]
+  "Label": "1", //nullable
+  "Notice": "", //nullable
+  "PrivateNotice": "", //nullable
+  "Tags": [
+    {
+      "Abbrev": null,
+      "Id": "00000",
+      "Notice": "string",
+      "Name": null
+    }
+  ],
+  "Theme": "Ukázkové téma", //nullable
+  "WeekTheme": "", //nullabl
+  "Groups": [
+    {
+      "Abbrev": null,
+      "ClassId": "1.A",
+      "Id": "ABCD",
+      "Name": null
+    }
+  ],
 }
+
 ```
+
+Classbook level je enum ("FirstLevel", "NoClassbook", "SecondLevel")
 
 Při úspěchu vrací aktuální přehled třídní knihy ve stejném formátu jako `GET /api/3/classbook`.
 
@@ -74,8 +91,13 @@ GET /api/3/classbook/lessonTags
 "Authorization: Bearer ACCESS_TOKEN"
 ```
 
-```json
+```jsonc
 [
-  {"Id": "AA", "Abbreviation": "EC1", "Title": "Projekt"}
+  {
+    "Abbreviation": null,
+    "Id": "string",
+    "Notice": "string",
+    "Title": null
+  }
 ]
 ```
