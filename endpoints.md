@@ -61,18 +61,20 @@
 * [/api/3/substitutions](moduly/substitutions.md)
 * [/api/3/timetable/actual](moduly/timetable.md)
 * [/api/3/timetable/permanent](moduly/timetable.md)
-* [/Timetable/Public/](moduly/timetable_public.md)
 * /api/3/unregister-user-notification
 * [/api/3/user](moduly/user.md)
 * [/api/3/user/student-at-school](moduly/student_at_school.md)
 * [/api/3/webmodule](moduly/web.md)
 
-## Klasická webová aplikace (mimo REST API v3)
+## Webová aplikace
 
+* [/Timetable/Public/](moduly/timetable_public.md)
 * [/Timetable/GetContentData](moduly/timetable_web.md)
+
 ## Další odkazy
 
 * [Základní informace](README.md)
 * [Přihlášení (login)](login.md)
 * [Seznam škol](schools_list.md)
 * [Informační kanál (campaign)](campaign.md)
+

@@ -119,10 +119,3 @@ Toto použití bylo pozorováno v HTML a JavaScriptu webové aplikace.
 `/Timetable/GetContentData` tak poskytuje strukturovaná data, ze kterých může webová aplikace sestavit zobrazení rozvrhu. Veřejný endpoint `/Timetable/Public/` je určený pro veřejné zobrazení a neposkytuje stejná data o osobní absenci žáka.
 
 Pro souhrnné absence podle dnů a předmětů slouží také [`/api/3/absence/student`](absence.md). Na rozdíl od něj obsahuje `GetContentData` klasifikaci absence přímo u jednotlivých hodin rozvrhu.
-
-## Ověřené chování
-
-- Požadavek byl ověřen s účtem typu student.
-- Pro osobní rozvrh byla hodnota `selectedClassId` prázdný řetězec.
-- V historickém zobrazení se používá `term: "cal"` a datum požadovaného týdne.
-- Struktura odpovědi a dostupné hodnoty se mohou mezi instalacemi nebo verzemi lišit.
