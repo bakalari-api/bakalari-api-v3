@@ -1,20 +1,31 @@
-# Rozvrh – klasická webová aplikace
-
-> Tento endpoint není součástí verzovaného REST API v3. Jedná se o AJAX endpoint používaný klasickou webovou aplikací Bakaláři.
+# Rozvrh – webová aplikace
 
 ## Požadavek
 
-POST /Timetable/GetContentData
+`POST /Timetable/GetContentData`
 
-Požadavek vyžaduje autentizovanou webovou session. Autentizace probíhá pomocí session cookie klasické webové aplikace, nikoli pomocí Bearer tokenu REST API v3.
+Požadavek vyžaduje autentizovanou webovou session. Autentizace probíhá pomocí session cookie.
+
+Příklad požadavku:
+
+```http
+POST /Timetable/GetContentData
+Content-Type: application/json
+Cookie: <authenticated-session-cookie>
+Referer: https://<school-domain>/Timetable
+```
+
+`Referer` je uveden jako příklad hlavičky požadavku webového prohlížeče, nikoli jako samostatný parametr endpointu.
 
 Tělo požadavku:
 
-    {
-      "term": "cal",
-      "date": "2026-12-14",
-      "selectedClassId": ""
-    }
+```json
+{
+  "term": "cal",
+  "date": "2026-12-14",
+  "selectedClassId": ""
+}
+```
 
 ### Parametry
 
@@ -22,18 +33,42 @@ Tělo požadavku:
 |---|---|
 | `term` | `now` pro aktuální rozvrh, `cal` pro kalendářní zobrazení historického data. |
 | `date` | Datum ve formátu `YYYY-MM-DD`. |
-| `selectedClassId` | Identifikátor vybrané třídy; při testování osobního rozvrhu byla použita prázdná hodnota. |
+| `selectedClassId` | Identifikátor vybrané třídy. Při načítání osobního rozvrhu byla použita prázdná hodnota. |
 
-U historického zobrazení je potřeba zadat datum odpovídající požadovanému školnímu týdnu. Při testování se ukázalo, že datum během prázdnin nemusí obsahovat žádné skutečné hodiny.
+U historického zobrazení je potřeba zadat datum odpovídající požadovanému školnímu týdnu. Datum během prázdnin nemusí obsahovat žádné skutečné hodiny.
 
 ## Odpověď
 
-Endpoint vrací JSON obsahující rozvrh. Hlavní struktura odpovědi:
+Endpoint vrací JSON obsahující rozvrh. Zjednodušený příklad struktury:
 
-    data
-    └── Days[]
-        └── Hours[]
-            └── Atoms[]
+```json
+{
+  "data": {
+    "Days": [
+      {
+        "Hours": [
+          {
+            "Atoms": [
+              {
+                "Type": "atom",
+                "IdentCode": "<LESSON_IDENT_CODE>",
+                "Day": "14.12.2026 (pondělí)",
+                "Time": "11:45 - 12:30",
+                "SubjectText": "Elektronika",
+                "SubjectAbbrev": "ELT",
+                "StudentAbsence": "AbsentSchool",
+                "StudentAbsenceText": "Nezapočtená absence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Příklad je zkrácený a anonymizovaný. Skutečná odpověď obsahuje další pole a může obsahovat více dnů, hodin i položek rozvrhu.
 
 `Atoms` obsahuje jednotlivé položky rozvrhu. U skutečných hodin se vyskytuje `Type: "atom"`.
 
@@ -43,7 +78,7 @@ Mezi pozorovaná pole objektu hodiny patří:
 
 | Pole | Popis |
 |---|---|
-| `IdentCode` | Identifikátor položky rozvrhu používaný také v navigaci klasické webové aplikace. |
+| `IdentCode` | Identifikátor položky rozvrhu používaný také při navigaci na přehled výuky. |
 | `Day` | Datum a den v týdnu. |
 | `Time` | Časový rozsah hodiny. |
 | `SubjectText` | Název předmětu. |
@@ -68,24 +103,26 @@ Nejde o potvrzený úplný seznam možných hodnot enumu. Byly ověřeny pouze h
 
 ### Identifikátor hodiny
 
-`IdentCode` se používá také při navigaci na přehled výuky v klasické webové aplikaci:
+`IdentCode` se používá také při navigaci na přehled výuky:
 
-    /next/vyuka.aspx?atomIdentCode={IdentCode}
+```text
+/next/vyuka.aspx?atomIdentCode={IdentCode}
+```
 
-Toto použití bylo pozorováno v HTML/JavaScriptu webové aplikace. Není ověřeno, zda je `IdentCode` stabilní napříč školními roky nebo instalacemi.
+Toto použití bylo pozorováno v HTML a JavaScriptu webové aplikace.
 
-## Rozdíl oproti REST API v3
+## Porovnání s dalšími endpointy rozvrhu
 
-Tento endpoint poskytuje informace, které nejsou dostupné ve stejné podobě v dokumentovaném REST endpointu `/api/3/absence/student`.
+- [`/Timetable/Public/`](timetable_public.md) poskytuje veřejné zobrazení rozvrhu ve formě HTML.
+- `/Timetable/GetContentData` vrací data rozvrhu ve formě JSON a v pozorované odpovědi obsahuje také klasifikaci absence přihlášeného žáka u jednotlivých hodin.
 
-- `/api/3/absence/student` vrací souhrny absencí podle dnů a předmětů.
-- `/Timetable/GetContentData` vrací klasifikaci absence přímo u jednotlivých hodin rozvrhu.
+`/Timetable/GetContentData` tak poskytuje strukturovaná data, ze kterých může webová aplikace sestavit zobrazení rozvrhu. Veřejný endpoint `/Timetable/Public/` je určený pro veřejné zobrazení a neposkytuje stejná data o osobní absenci žáka.
 
-REST endpoint `/api/3/lesson/$ID/absence` poskytuje detailní informace o absencích v hodině, ale jeho použití je v dokumentaci spojeno s oprávněním učitele (`IsTeacher`). Nejde tedy o ekvivalent studentského pohledu v tomto endpointu.
+Pro souhrnné absence podle dnů a předmětů slouží také [`/api/3/absence/student`](absence.md). Na rozdíl od něj obsahuje `GetContentData` klasifikaci absence přímo u jednotlivých hodin rozvrhu.
 
-## Omezení a ověření
+## Ověřené chování
 
-- Endpoint byl ověřen na jedné instalaci Bakalářů s účtem typu student.
-- Jde o interní endpoint klasické webové aplikace, nikoli o zdokumentovaný a verzovaný kontrakt REST API.
-- Není ověřena kompatibilita se všemi verzemi Bakalářů ani se všemi školními instalacemi.
-- Struktura odpovědi a dostupné hodnoty se mohou změnit bez zachování zpětné kompatibility.
+- Požadavek byl ověřen s účtem typu student.
+- Pro osobní rozvrh byla hodnota `selectedClassId` prázdný řetězec.
+- V historickém zobrazení se používá `term: "cal"` a datum požadovaného týdne.
+- Struktura odpovědi a dostupné hodnoty se mohou mezi instalacemi nebo verzemi lišit.
