@@ -67,6 +67,9 @@
 * [/api/3/user/student-at-school](moduly/student_at_school.md)
 * [/api/3/webmodule](moduly/web.md)
 
+## Klasická webová aplikace (mimo REST API v3)
+
+* [/Timetable/GetContentData](moduly/timetable_web.md)
 ## Další odkazy
 
 * [Základní informace](README.md)
