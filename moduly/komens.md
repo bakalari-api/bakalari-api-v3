@@ -6,7 +6,7 @@
 
 Veškeré otázky, které vracejí nějaký seznam komens, je vrací v tomto formátu.
 
-```json
+```jsonc
 {
   "Messages": [
     {
@@ -101,7 +101,7 @@ komens.
 
 ### Odpověď
 
-```json
+```jsonc
 {
   "Message": {
     "$type": "SentMessageWithRecipientsDetail",
@@ -192,7 +192,7 @@ Vrací prázdnou HTTP odpověď `204`.
 
 Vrací počet nepřečtených komens v daném seznamu.
 
-```json
+```jsonc
 0
 ```
 
@@ -228,7 +228,7 @@ GET /api/3/komens/messages/unread
 
 Vrací počet nepřečtených komens jako JSON:
 
-```json
+```jsonc
 {
   "ReceivedCount": 0,
   "NoticeboardCount": 0,

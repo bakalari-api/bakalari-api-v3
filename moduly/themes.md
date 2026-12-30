@@ -15,7 +15,7 @@ Případná mezera v `{subject_id}` se nahradí `%20`.
 
 `200 OK`
 
-```json
+```jsonc
 {
    "Subject":{
       "Id":"28",

@@ -106,7 +106,7 @@ fetch("https://truhla.bakalari.cz/Timetable/Public/Next/Room/G0")
     console.log("Timetable:");
     console.log(timetable);
 
-    //Display classes in a readable format
+    // Display classes in a readable format
     timetable.forEach((day) => {
       console.log(`${day.day} (${day.date}):`);
       day.classes.forEach((cls) => {
@@ -120,7 +120,7 @@ fetch("https://truhla.bakalari.cz/Timetable/Public/Next/Room/G0")
 
 a přidat do package.json
 
-```json
+```jsonc
 {
   "type": "module"
 }

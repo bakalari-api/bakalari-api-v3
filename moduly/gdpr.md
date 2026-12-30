@@ -22,7 +22,7 @@ Informace o pověřenci pro ochranu osobních údajů
 
 `200 OK`
 
-```json
+```jsonc
 {
   "Commissioners": [
     {

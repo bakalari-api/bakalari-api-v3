@@ -14,7 +14,7 @@ Accept: application/json
 
 ### Odpověď
 
-```json
+```jsonc
 [
   {
     "name": "",
@@ -70,7 +70,7 @@ platnou odpověď je nutno použít pouze část před tečkou (_Ostrava-Mar_)
 
 ### Odpověď
 
-```json
+```jsonc
 {
   "name": "beroun",
   "schools": [

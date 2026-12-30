@@ -16,19 +16,20 @@ Body: `client_id=ANDR&grant_type=password&username=USERNAME&password=PASSWORD`
 Výsledek requestu: _(Počty znaků jsou pouze orientační, aby někdo nebyl zaskočen
 jejich délkou, která se od starších verzí API rapidně změnila)_
 
-```json
+```jsonc
 {
    "bak:ApiVersion":"3.13.0",
    "bak:AppVersion":"1.35.1029.1",
    "bak:UserId":"XXXXX",
    "access_token":"ACCESSTOKEN - 2556 znaků",
    "refresh_token":"REFRESHTOKEN - 3459 znaků",
-   "id_token":"id_token - 872 znaků",  //není vždy dostupné
+   "id_token":"id_token - 872 znaků", // není vždy dostupné
    "token_type":"Bearer",
    "expires_in":3599,
    "scope":"openid profile offline_access bakalari_api"
 }
-//starší verze API
+
+// starší verze API
 {
   "access_token": "ACCESSTOKEN",
   "token_type": "bearer",
@@ -57,7 +58,7 @@ Tokeny jsou složeny z jednotlivých částí oddělených tečkami
 
 první část `ACCESS_TOKEN` po dekódování pomocí Base64
 
-```json
+```jsonc
 {
   "alg": "RSA-OAEP",
   "enc": "A256CBC-HS512",
@@ -68,7 +69,7 @@ první část `ACCESS_TOKEN` po dekódování pomocí Base64
 
 první část `REFRESH_TOKEN` po dekódování pomocí Base64
 
-```json
+```jsonc
 {
   "alg": "RSA-OAEP",
   "enc": "A256CBC-HS512",
@@ -79,7 +80,7 @@ první část `REFRESH_TOKEN` po dekódování pomocí Base64
 
 `ID token` je zpracovaný podle `JWT` standardu
 
-```json
+```jsonc
 Header
 {
   "alg": "RS256",
@@ -97,7 +98,7 @@ Body
   "at_hash": "XXXXXXXXXXXXXXXXXXXXXX",
   "oi_tkn_id": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
   "aud": "ANDR",
-  "exp": 1601454600, //platný 30 minut
+  "exp": 1601454600, // platný 30 minut
   "iss": "https://bakalari.skola.cz/",
   "iat": 1601452800
 }
@@ -109,7 +110,7 @@ Vždy odpovídá s `400 Bad Request`
 
 Pokus o přihlášení s nesprávnými údaji
 
-```json
+```jsonc
 {
   "error": "invalid_grant",
   "error_description": "Špatný login nebo heslo"
@@ -118,7 +119,7 @@ Pokus o přihlášení s nesprávnými údaji
 
 Bez validního `refresh_token` je odpovědí následující
 
-```json
+```jsonc
 {
   "error": "invalid_grant",
   "error_description": "The specified token is invalid."
@@ -133,7 +134,7 @@ access tokeny a 3 refresh tokeny z jednoho refresh tokenu. K této duplikaci
 tokenů by ale běžně nemělo docházet, a proto ji prosím nepoužívejte (+není 100%
 zdokumentovaná) a uchovávejte vždy poslední pár tokenů)_
 
-```json
+```jsonc
 {
   "error": "invalid_grant",
   "error_description": "The specified refresh token has already been redeemed."
@@ -142,7 +143,7 @@ zdokumentovaná) a uchovávejte vždy poslední pár tokenů)_
 
 Při nepoužití `grant_type`
 
-```json
+```jsonc
 {
   "error": "invalid_request",
   "error_description": "The mandatory 'grant_type' parameter is missing."
@@ -151,7 +152,7 @@ Při nepoužití `grant_type`
 
 Při nepoužití `client_id`
 
-```json
+```jsonc
 {
   "error": "invalid_client",
   "error_description": "The mandatory 'client_id' parameter is missing."
@@ -160,7 +161,7 @@ Při nepoužití `client_id`
 
 Na starší API bez `client_id`, nebo `grant_type` dostaneme
 
-```json
+```jsonc
 {
   "error": "invalid_client",
   "error_description": "Unknown Client or invalid grant type."
@@ -169,7 +170,7 @@ Na starší API bez `client_id`, nebo `grant_type` dostaneme
 
 Při použití špatného `Content-Type`
 
-```json
+```jsonc
 {
   "error": "invalid_request",
   "error_description": "The specified 'Content-Type' header is invalid."

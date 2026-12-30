@@ -14,7 +14,7 @@ GET /api/3/marks/measures
 
 `200 OK`
 
-```json
+```jsonc
 {
   "PedagogicalMeasures": [
     {

@@ -30,7 +30,7 @@ S `from` vrací události od tohoto data Bez `from` vrací události z celého
 
 `200 OK`
 
-```json
+```jsonc
 {
   "Events": [
     {
@@ -99,7 +99,7 @@ sice stále prázdný seznam, ale `public` funguje "jako normálně". Jelikož o
 staré třídy, místnosti a žáci zřejmě neexistují v backendu v použitelné verzi,
 vrací server tento tvar:
 
-```json
+```jsonc
 "Classes":[
    {
       "Id":"",
@@ -125,7 +125,7 @@ vrací server tento tvar:
    ...
 ],
 "Students":[
-  //prázdné, i když zde původně byli
+  // prázdné, i když zde původně byli
 ]
 ```
 
@@ -145,7 +145,7 @@ při špatně naformátovaném datu
 
 `400 Bad Request`
 
-```json
+```jsonc
 {
   "Message": "The request is invalid.",
   "ModelState": {

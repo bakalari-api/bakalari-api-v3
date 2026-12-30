@@ -14,7 +14,7 @@ GET /api/3/marks
 Čeština je příkladem klasického známkování (1, 1-, ...). matematika je příkladem
 procentuálního / bodového známkování `200 OK`
 
-```json
+```jsonc
 {
   "Subjects":[
     {

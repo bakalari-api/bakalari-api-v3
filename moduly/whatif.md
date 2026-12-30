@@ -11,7 +11,7 @@ POST /api/3/marks/what-if
 Do těla vkládáme kopii známek předmětu z [/api/3/marks](/moduly/marks.md) podle
 následující ukázky a poté předvídané známky (mají ID null).
 
-```json
+```jsonc
 [
   {
     "Id": "BNMPSLI70(",
@@ -43,7 +43,7 @@ Výsledek průměru z Předvídače včetně seznamu známek
 
 `200 OK`
 
-```json
+```jsonc
 {
   "Marks": [
     {

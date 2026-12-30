@@ -15,7 +15,7 @@ GET /api/3/payments/classfund/summary
 
 `200 OK`
 
-```json
+```jsonc
 {
   "StudentNameWithClass": "Novák Jan (1.A)",
   "Balance": 1000.0,
@@ -43,7 +43,7 @@ standartně pomocí URL kódování.
 
 ### Odpověď
 
-```json
+```jsonc
 {
   "MonthlyData": [
     {
@@ -100,7 +100,7 @@ GET /api/3/payments/classfund/paymentsinfo
 
 `200 OK`
 
-```json
+```jsonc
 {
   "Instructions": "Pro platbu do třídního fondu použijte níže uvedený bankovní účet, specifický a variabilní symbol.",
   "BankAccount": "76327632/0300",
@@ -127,7 +127,7 @@ při prázdném `search` (?search=)
 
 `400 Bad Request`
 
-```json
+```jsonc
 {
   "Message": "The request is invalid.",
   "ModelState": {

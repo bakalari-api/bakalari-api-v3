@@ -15,7 +15,7 @@ Možnosti spolupráce webové verze s aplikací
 
 `200 OK`
 
-```json
+```jsonc
 {
   "WebModules": [
     {
@@ -57,7 +57,7 @@ Jednorázový token pro autorizaci na webu bakalářů - `LOGIN_TOKEN`
 
 `200 OK`
 
-```json
+```jsonc
 "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 ```
 

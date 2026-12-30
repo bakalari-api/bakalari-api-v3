@@ -14,7 +14,7 @@ prázdné `AbsencesPerSubject`
 
 `200 OK`
 
-```json
+```jsonc
 {
    "PercentageThreshold":0.18,
    "Absences":[

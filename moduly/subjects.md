@@ -13,23 +13,23 @@ GET /api/3/subjects
 
 `200 OK`
 
-```json
+```jsonc
 {
- "Subjects":[
+  "Subjects": [
     {
-       "SubjectID":"28",
-       "SubjectName":"Český jazyk a literatura",
-       "SubjectAbbrev":"ČJL",
-       "TeacherID":"UZBNM",
-       "TeacherName":"Příjmení jméno",
-       "TeacherAbbrev":"Př",
-       "TeacherEmail":"email@skola.cz",
-       "TeacherWeb":"",
-       "TeacherSchoolPhone":null,
-       "TeacherHomePhone":null,
-       "TeacherMobilePhone":null
-    },
-    ...
+      "SubjectID": "28",
+      "SubjectName": "Český jazyk a literatura",
+      "SubjectAbbrev": "ČJL",
+      "TeacherID": "UZBNM",
+      "TeacherName": "Příjmení jméno",
+      "TeacherAbbrev": "Př",
+      "TeacherEmail": "email@skola.cz",
+      "TeacherWeb": "",
+      "TeacherSchoolPhone": null,
+      "TeacherHomePhone": null,
+      "TeacherMobilePhone": null
+    }
+    // ...
   ]
 }
 ```

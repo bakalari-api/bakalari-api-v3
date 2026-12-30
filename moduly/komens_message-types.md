@@ -18,7 +18,7 @@ GET api/3/komens/message-types
 
 `200 OK`
 
-```json
+```jsonc
 {
   "MessageTypes": [
     {

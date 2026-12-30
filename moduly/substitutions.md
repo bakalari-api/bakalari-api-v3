@@ -14,43 +14,43 @@ vrací 14 dní od data včetně.
 
 `200 OK`
 
-```json
+```jsonc
 {
-   "From":"2020-06-15T00:00:00+02:00",
-   "To":"2020-06-29T00:00:00+02:00",
-   "Changes":[
-      {
-         "ChangeSubject":null,
-         "Day":"2020-06-15T00:00:00+02:00",
-         "Hours":"1. hod",
-         "ChangeType":"Removed",
-         "Description":"Vyjmuto z rozvrhu",
-         "Time":"8:00 - 8:45",
-         "TypeAbbrev":null,
-         "TypeName":null
-      },
-      {
-         "ChangeSubject":null,
-         "Day":"2020-06-18T00:00:00+02:00",
-         "Hours":"1. hod",
-         "ChangeType":"Added",
-         "Description":"Přidáno do rozvrhu",
-         "Time":"8:00 - 8:45",
-         "TypeAbbrev":null,
-         "TypeName":null
-      },
-      {
-         "ChangeSubject":null,
-         "Day":"2020-02-28T00:00:00+01:00",
-         "Hours":"3. - 4. hod",
-         "ChangeType":"Canceled",
-         "Description":"přednáška",
-         "Time":"10:00 - 11:40",
-         "TypeAbbrev":null,
-         "TypeName":null
-      },
-	  ...
-   ]
+  "From": "2020-06-15T00:00:00+02:00",
+  "To": "2020-06-29T00:00:00+02:00",
+  "Changes": [
+    {
+      "ChangeSubject": null,
+      "Day": "2020-06-15T00:00:00+02:00",
+      "Hours": "1. hod",
+      "ChangeType": "Removed",
+      "Description": "Vyjmuto z rozvrhu",
+      "Time": "8:00 - 8:45",
+      "TypeAbbrev": null,
+      "TypeName": null
+    },
+    {
+      "ChangeSubject": null,
+      "Day": "2020-06-18T00:00:00+02:00",
+      "Hours": "1. hod",
+      "ChangeType": "Added",
+      "Description": "Přidáno do rozvrhu",
+      "Time": "8:00 - 8:45",
+      "TypeAbbrev": null,
+      "TypeName": null
+    },
+    {
+      "ChangeSubject": null,
+      "Day": "2020-02-28T00:00:00+01:00",
+      "Hours": "3. - 4. hod",
+      "ChangeType": "Canceled",
+      "Description": "přednáška",
+      "Time": "10:00 - 11:40",
+      "TypeAbbrev": null,
+      "TypeName": null
+    }
+    // ...
+  ]
 }
 ```
 
@@ -70,7 +70,7 @@ při špatně naformátovaném datu
 
 `400 Bad Request`
 
-```json
+```jsonc
 {
   "Message": "The request is invalid.",
   "ModelState": {

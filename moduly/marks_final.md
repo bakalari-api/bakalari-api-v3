@@ -13,7 +13,7 @@ GET /api/3/marks/final
 
 `200 OK`
 
-```json
+```jsonc
 {
   "CertificateTerms":[
     {

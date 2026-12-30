@@ -14,7 +14,7 @@ Odpověď obsahuje `LessonId`, `ClassBookRecordId`, `AbsencesGroups`, `HourId`,
 `Start`, `Duration`, `Hours` a `SchoolEvents`. Každá položka `AbsencesGroups`
 obsahuje skupinu, nastavení typů absence a seznam absencí žáků.
 
-```json
+```jsonc
 {
   "LessonId": "20260922070700045",
   "ClassBookRecordId": null,
@@ -70,7 +70,7 @@ GET /api/3/lesson/$ID/past
 "Authorization: Bearer ACCESS_TOKEN"
 ```
 
-```json
+```jsonc
 {
   "LessonId": "20260922070700045",
   "LastTheme": "Ukázkové téma",
@@ -87,7 +87,7 @@ GET /api/3/lesson/$ID/studentsTimetable
 
 Vrací rozvrh skupin, kterých se hodina týká.
 
-```json
+```jsonc
 {
   "StudentTimetables": [
     {

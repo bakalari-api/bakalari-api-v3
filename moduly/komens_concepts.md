@@ -30,7 +30,7 @@ Post /api/3/komens/concepts
         "Type": "parents",
         "Name": "Jan Novák"
       },
-      "LifeTime": "ToRead", //nullable Enum "ToConfirm", "ToRead", "ToRemoval", "Validity"
+      "LifeTime": "ToRead", // nullable Enum "ToConfirm", "ToRead", "ToRemoval", "Validity"
       "MessageType": "OBECNA",
       "DateFrom": null,
       "DateTo": null,
