@@ -1,6 +1,7 @@
 # Zastupování
 
 ## Požadavek
+
 ```
 GET /api/3/substitutions (?from=YYYY-MM-dd)
 "Authorization: Bearer ACCESS_TOKEN"
@@ -8,11 +9,12 @@ GET /api/3/substitutions (?from=YYYY-MM-dd)
 
 ## Odpověď
 
-Bez ```from``` parametru vrací 14 dní od pondělí tohoto týdne
-S ```from``` parametrem vrací 14 dní od data včetně.
+Bez `from` parametru vrací 14 dní od pondělí tohoto týdne S `from` parametrem
+vrací 14 dní od data včetně.
 
-```200 OK```
-``` json
+`200 OK`
+
+```json
 {
    "From":"2020-06-15T00:00:00+02:00",
    "To":"2020-06-29T00:00:00+02:00",
@@ -56,30 +58,27 @@ S ```from``` parametrem vrací 14 dní od data včetně.
 
 při starém / neplatném ACCESS TOKENU
 
-```401 Unauthorized```
-```{"Message":"Authorization has been denied for this request."}```
+`401 Unauthorized`
+`{"Message":"Authorization has been denied for this request."}`
 
 při POST
 
-```405 Method Not Allowed```
-```{"Message":"The requested resource does not support http method 'POST'."} ```
+`405 Method Not Allowed`
+`{"Message":"The requested resource does not support http method 'POST'."} `
 
 při špatně naformátovaném datu
 
-```400 Bad Request```
-``` json
+`400 Bad Request`
+
+```json
 {
-   "Message":"The request is invalid.",
-   "ModelState":{
-      "$type":"HttpError",
-      "from":{
-         "$type":"String[]",
-         "$values":[
-            "The value 'VADNÝ_DATUM' is not valid for Nullable`1."
-         ]
-      }
-   }
+  "Message": "The request is invalid.",
+  "ModelState": {
+    "$type": "HttpError",
+    "from": {
+      "$type": "String[]",
+      "$values": ["The value 'VADNÝ_DATUM' is not valid for Nullable`1."]
+    }
+  }
 }
 ```
-
-
