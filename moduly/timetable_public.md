@@ -106,7 +106,7 @@ fetch("https://truhla.bakalari.cz/Timetable/Public/Next/Room/G0")
     console.log("Timetable:");
     console.log(timetable);
 
-    //Display classes in a readable format
+    // Display classes in a readable format
     timetable.forEach((day) => {
       console.log(`${day.day} (${day.date}):`);
       day.classes.forEach((cls) => {
@@ -120,7 +120,7 @@ fetch("https://truhla.bakalari.cz/Timetable/Public/Next/Room/G0")
 
 a přidat do package.json
 
-```json
+```jsonc
 {
   "type": "module"
 }
@@ -212,7 +212,6 @@ class Parser
 
         Console.WriteLine();
 
-
         var timetable = new Timetable();
 
         var selectNode = htmlDoc.DocumentNode.SelectNodes("//div[contains(@class,'bk-timetable-row')]");
@@ -276,14 +275,12 @@ import html
 import json
 from bs4 import BeautifulSoup
 
-
 class Subject:
     def __init__(self, subjecttext, teacher, room, changeinfo):
         self.subject = html.unescape(subjecttext)
         self.teacher = teacher
         self.room = room
         self.changeInfo = changeinfo
-
 
 class Day:
     def __init__(self, day, date):
@@ -294,14 +291,12 @@ class Day:
     def add_subject(self, subject):
         self.subjects.append(subject)
 
-
 class Timetable:
     def __init__(self):
         self.days = []
 
     def add_day(self, day):
         self.days.append(day)
-
 
 def print_select_menu(soup, label, select_id):
     select = soup.find("select", {"id": select_id})
@@ -313,7 +308,6 @@ def print_select_menu(soup, label, select_id):
                 text = html.unescape(option.text.strip())
                 print(f"{value} - {text}")
         print()
-
 
 def main():
     url = "https://<school>.bakalari.cz/Timetable/Public/Actual/Class/<id>"
@@ -358,7 +352,6 @@ def main():
         print(f"{day.day} - {day.date}")
         for subject in day.subjects:
             print(f" - {subject.subject} | Teacher: {subject.teacher} | Room {subject.room} | Change Info: {subject.changeInfo}")
-
 
 if __name__ == "__main__":
     main()

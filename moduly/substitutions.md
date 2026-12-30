@@ -14,7 +14,7 @@ vrací 14 dní od data včetně.
 
 `200 OK`
 
-```json
+```jsonc
 {
    "From":"2020-06-15T00:00:00+02:00",
    "To":"2020-06-29T00:00:00+02:00",
@@ -70,7 +70,7 @@ při špatně naformátovaném datu
 
 `400 Bad Request`
 
-```json
+```jsonc
 {
   "Message": "The request is invalid.",
   "ModelState": {

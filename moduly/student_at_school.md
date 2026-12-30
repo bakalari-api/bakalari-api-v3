@@ -13,7 +13,7 @@ GET /api/3/user/student-at-school
 
 API `3.43.0` `200 OK`
 
-```json
+```jsonc
 false
 ```
 
@@ -26,7 +26,7 @@ Vrací bool
 
 [user.md](moduly/user.md)
 
-```json
+```jsonc
 {
   "EnabledModules": [
     {

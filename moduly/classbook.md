@@ -15,7 +15,7 @@ jednotlivých dnech se mohou objevit například pole `Id`, `LessonId`, `Label`,
 `HourId`, `Date`, `Start`, `Duration`, `HourCaption`, `HourTime`, `Subject`,
 `Groups`, `EditableGroups`, `ChangeText` a `Supervision`.
 
-```json
+```jsonc
 {
   "Days": [
     {
@@ -64,7 +64,7 @@ POST /api/3/classbook/$ID
 `$ID` je identifikátor záznamu třídní knihy a musí odpovídat poli `Id` v těle
 požadavku.
 
-```json
+```jsonc
 {
   "Id": "2026092207AA",
   "LessonId": "20260922070700045",
@@ -89,6 +89,6 @@ GET /api/3/classbook/lessonTags
 "Authorization: Bearer ACCESS_TOKEN"
 ```
 
-```json
+```jsonc
 [{ "Id": "AA", "Abbreviation": "EC1", "Title": "Projekt" }]
 ```

@@ -25,7 +25,7 @@ Post /api/3/komens/concept
     "Text": "<p>text</p>",
     "RecipientType": "U",
     "Recipients": ["ABCDE"],
-    "LifeTime": null, //nullable Enum "ToConfirm", "ToRead", "ToRemoval", "Validity"
+    "LifeTime": null, // nullable Enum "ToConfirm", "ToRead", "ToRemoval", "Validity"
     "DateFrom": null,
     "DateTo": null,
     "PreviousMessageId": null,
@@ -101,7 +101,7 @@ Get /api/3/komens/concept/$ID
       "Type": "student",
       "Name": "Jan Novak"
     },
-    "LifeTime": "ToRead", //nullable Enum "ToConfirm", "ToRead", "ToRemoval", "Validity"
+    "LifeTime": "ToRead", // nullable Enum "ToConfirm", "ToRead", "ToRemoval", "Validity"
     "MessageType": "OBECNA",
     "DateFrom": null,
     "DateTo": null,

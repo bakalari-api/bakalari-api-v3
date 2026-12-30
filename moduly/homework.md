@@ -20,7 +20,7 @@ má být odevzdaný 21. 10.
 
 API `3.14.0` `200 OK`
 
-```json
+```jsonc
 {
    "Homeworks":[
       {
@@ -71,7 +71,7 @@ API `3.14.0` `200 OK`
 API `3.13.0` a níže Navíc existovali parametry `DateAward`, `DateControl`,
 `DateDone`, pro změnu neexistovalo `Finished`.
 
-```json
+```jsonc
 {
   "Homeworks":[
 	{
@@ -144,7 +144,7 @@ při špatně naformátovaném datu
 
 `400 Bad Request`
 
-```json
+```jsonc
 {
   "Message": "The request is invalid.",
   "ModelState": {

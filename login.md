@@ -16,19 +16,20 @@ Body: `client_id=ANDR&grant_type=password&username=USERNAME&password=PASSWORD`
 Výsledek requestu: _(Počty znaků jsou pouze orientační, aby někdo nebyl zaskočen
 jejich délkou, která se od starších verzí API rapidně změnila)_
 
-```json
+```jsonc
 {
    "bak:ApiVersion":"3.13.0",
    "bak:AppVersion":"1.35.1029.1",
    "bak:UserId":"XXXXX",
    "access_token":"ACCESSTOKEN - 2556 znaků",
    "refresh_token":"REFRESHTOKEN - 3459 znaků",
-   "id_token":"id_token - 872 znaků",  //není vždy dostupné
+   "id_token":"id_token - 872 znaků", // není vždy dostupné
    "token_type":"Bearer",
    "expires_in":3599,
    "scope":"openid profile offline_access bakalari_api"
 }
-//starší verze API
+
+// starší verze API
 {
   "access_token": "ACCESSTOKEN",
   "token_type": "bearer",
@@ -77,9 +78,9 @@ první část `REFRESH_TOKEN` po dekódování pomocí Base64
 }
 ```
 
-```ID token``` je zpracovaný podle ```JWT``` standardu
+`ID token` je zpracovaný podle `JWT` standardu
 
-```json
+```jsonc
 Header
 {
   "alg": "RS256",
@@ -97,7 +98,7 @@ Body
   "at_hash": "XXXXXXXXXXXXXXXXXXXXXX",
   "oi_tkn_id": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
   "aud": "ANDR",
-  "exp": 1601454600, //platný 30 minut
+  "exp": 1601454600, // platný 30 minut
   "iss": "https://bakalari.skola.cz/",
   "iat": 1601452800
 }
@@ -105,7 +106,7 @@ Body
 
 ## Chyby
 
-Vždy odpovídá s ```400 Bad Request```
+Vždy odpovídá s `400 Bad Request`
 
 Pokus o přihlášení s nesprávnými údaji
 
@@ -133,7 +134,7 @@ access tokeny a 3 refresh tokeny z jednoho refresh tokenu. K této duplikaci
 tokenů by ale běžně nemělo docházet, a proto ji prosím nepoužívejte (+není 100%
 zdokumentovaná) a uchovávejte vždy poslední pár tokenů)_
 
-```json
+```jsonc
 {
   "error": "invalid_grant",
   "error_description": "The specified refresh token has already been redeemed."
@@ -166,8 +167,6 @@ Na starší API bez `client_id`, nebo `grant_type` dostaneme
   "error_description": "Unknown Client or invalid grant type."
 }
 ```
-
-
 
 Při použití špatného `Content-Type`
 

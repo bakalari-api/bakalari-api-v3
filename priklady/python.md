@@ -29,6 +29,6 @@ Hlavička `head` je `dict`, který začíná pro každý API call začíná s
 Data je stanovený string, kde `USERNAME` se vymění za uživatelské jméno a
 `PASSWORD` se vymění za uživatelské heslo.
 
-Program použije funkci `requests.post`, která pošle HTTP POST request na url s
-danou hlavou a tělem.  
-Odpověď je pak převedena to formátu JSON, ze kterého je vyčten access token.
+Program použije funkci `requests.post`, která pošle HTTP POST request na URL s
+danou hlavou a tělem.  Odpověď je pak převedena to formátu JSON, ze kterého je
+vyčten access token.

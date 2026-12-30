@@ -13,7 +13,7 @@ GET /api/3/subjects
 
 `200 OK`
 
-```json
+```jsonc
 {
  "Subjects":[
     {

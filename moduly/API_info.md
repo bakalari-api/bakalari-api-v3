@@ -12,7 +12,7 @@ Přehled všech dostupných API verzí
 
 `200 OK`
 
-```json
+```jsonc
 [
   {
     "ApiVersion": "3.12.0",
@@ -34,7 +34,7 @@ Informace o API (v tomto případě verze 3)
 
 `200 OK`
 
-```json
+```jsonc
 {
   "ApiVersion": "3.12.0",
   "ApplicationVersion": "1.32.625.2",

@@ -14,7 +14,7 @@ Accept: application/json
 
 ### Odpověď
 
-```json
+```jsonc
 [
   {
     "name": "",
@@ -32,7 +32,7 @@ Accept: application/json
 ]
 ```
 
-bez ```Accept: application/json``` vrací stejná data, jen ve XML struktuře
+bez `Accept: application/json` vrací stejná data, jen ve XML struktuře
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -70,7 +70,7 @@ platnou odpověď je nutno použít pouze část před tečkou (_Ostrava-Mar_)
 
 ### Odpověď
 
-```json
+```jsonc
 {
   "name": "beroun",
   "schools": [
@@ -94,7 +94,7 @@ platnou odpověď je nutno použít pouze část před tečkou (_Ostrava-Mar_)
 }
 ```
 
-bez ```Accept: application/json``` vrací stejná data, jen ve XML struktuře
+bez `Accept: application/json` vrací stejná data, jen ve XML struktuře
 
 ```xml
 <municipality

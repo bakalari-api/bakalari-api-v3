@@ -15,7 +15,7 @@ Get /api/3/komens/concepts/count
 
 `3.52.1` `200 OK`
 
-```json
+```jsonc
 0
 ```
 
