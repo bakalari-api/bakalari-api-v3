@@ -1,0 +1,18 @@
+{
+  "name": "bakalari-api-v3",
+  "version": "1.0.0",
+  "scripts": {
+    "format": "prettier -w '**/*.{json,md}'"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.31.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.31.0",
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
