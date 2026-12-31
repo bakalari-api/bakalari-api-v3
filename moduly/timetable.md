@@ -25,8 +25,8 @@ GET /api/3/timetable/permanent
 [Příklad prázdnin](rozvrh_priklady/prazdniny.json)
 
 O svátcích a prázdninách vrací u dnů prázdné `Atoms` a v parametru `DayType`
-místo `WorkDay` hodnoty `Holiday` nebo `Celebration` Někdy vrací i jméno
-události `"DayDescription":"Nový rok"`, `"Mistr Jan Hus"`
+místo `WorkDay` hodnoty `Holiday` nebo `Celebration`. Někdy vrací i jméno
+události `"DayDescription": "Nový rok"`, `"Mistr Jan Hus"`
 
 Pokud jsou celý týden prázdniny/volno, všechno mimo `Hours` je prázdné
 

@@ -68,7 +68,7 @@ API `3.14.0` `200 OK`
 }
 ```
 
-API `3.13.0` a níže Navíc existovali parametry `DateAward`, `DateControl`,
+API `3.13.0` a níže. Navíc existovaly parametry `DateAward`, `DateControl`,
 `DateDone`, pro změnu neexistovalo `Finished`.
 
 ```jsonc

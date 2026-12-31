@@ -26,7 +26,7 @@ GET /api/3/events/public (?from=YYYY-MM-dd)
 ## Odpověď
 
 S `from` vrací události od tohoto data Bez `from` vrací události z celého
-školního roku
+školního roku.
 
 `200 OK`
 

@@ -13,15 +13,13 @@ POST /api/3/marks/SetClassificationConfirmation
 do těla je nutné poslat seznam `ID` předmětů k podepsání ve formě `list`
 
 ```jsonc
-["01YE)R1-5Q","01YE)R1-7V", ...]
+["01YE)R1-5Q", "01YE)R1-7V" /* ... */]
 ```
 
 ## Odpověď
 
-Vrací
-
 Vrací prázdnou odpověď `200` při úspěchu. Vrací prázdnou odpověď `204` pokud
-"nic" neproběhlo (známky byly již podepsány)
+"nic" neproběhlo (známky byly již podepsány).
 
 ## Chyby
 
