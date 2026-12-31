@@ -28,6 +28,7 @@ Neobsahuje implementaci klienta ani automatizovaný build.
   škol, pokud nejsou zjevně anonymizované.
 - U příkladů používej zástupné hodnoty jako `$ID`, `example.com` a smyšlená
   data.
+- Pokud má uživatel program `npm`, nainstaluj závislosti příkazem `npm install`.
 
 ## Formát dokumentace
 
@@ -35,6 +36,8 @@ Neobsahuje implementaci klienta ani automatizovaný build.
   endpointy konzistentní.
 - Při přidání odkazu používej relativní Markdown odkazy a ověř, že cíl existuje.
 - U příkladů požadavků i odpovědí preferuj malé, samostatně srozumitelné ukázky.
+- Pokud má uživatel program `npm`, po provedení úprav zformátuj repo příkazem
+  `npm run format`.
 
 ## Ověření změn
 
