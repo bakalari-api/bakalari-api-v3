@@ -1,6 +1,7 @@
 # Web
 
 ## Možnosti webu školy
+
 ## Požadavek
 
 ```
@@ -12,33 +13,32 @@ GET /api/3/webmodule
 
 Možnosti spolupráce webové verze s aplikací
 
-```200 OK```
-``` json
+`200 OK`
+
+```jsonc
 {
-   "WebModules":[
-      {
-         "IconId":"dokumenty",
-         "SubMenu":null,
-         "Url":"next/dokumentyPrehled.aspx",
-         "Name":"Dokumenty"
-      },
-      {
-         "IconId":"vyukoveZdroje",
-         "SubMenu":null,
-         "Url":"next/TeachingResources.aspx",
-         "Name":"Výukové zdroje"
-      }    
-   ],
-   "Dashboard":{
-      "IconId":null,
-      "SubMenu":null,
-      "Url":"next/dash.aspx",
-      "Name":null
-   }
+  "WebModules": [
+    {
+      "IconId": "dokumenty",
+      "SubMenu": null,
+      "Url": "next/dokumentyPrehled.aspx",
+      "Name": "Dokumenty"
+    },
+    {
+      "IconId": "vyukoveZdroje",
+      "SubMenu": null,
+      "Url": "next/TeachingResources.aspx",
+      "Name": "Výukové zdroje"
+    }
+  ],
+  "Dashboard": {
+    "IconId": null,
+    "SubMenu": null,
+    "Url": "next/dash.aspx",
+    "Name": null
+  }
 }
 ```
-
-
 
 ## Přihlášení do prohlížeče přes token
 
@@ -53,15 +53,13 @@ GET /api/3/logintoken
 
 ## Odpověď
 
-Jednorázový token pro autorizaci na webu bakalářů - ```LOGIN_TOKEN```
+Jednorázový token pro autorizaci na webu bakalářů - `LOGIN_TOKEN`
 
-```200 OK```
+`200 OK`
 
-``` json
+```jsonc
 "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 ```
-
-
 
 ### Přihlášení
 
@@ -73,34 +71,30 @@ GET /api/3/login/LOGIN_TOKEN?returnUrl=next/dash.aspx
 
 ## Odpověď
 
-Úspěšné přihlášení vrací v header ```Location``` požadované umístění
+Úspěšné přihlášení vrací v header `Location` požadované umístění
 
-```302 Found```
+`302 Found`
+
 ```
 Location: /next/dash.aspx
 ```
 
 Neúspěšné přihlášení vrací adresu přihlašovací stránky
 
-```302 Found```
+`302 Found`
+
 ```
 Location: /login?ReturnUrl=next/dash.aspx
 ```
-
-
-
 
 ## Chyby
 
 při starém / neplatném ACCESS TOKENU
 
-```401 Unauthorized```
-```{"Message":"Authorization has been denied for this request."}```
+`401 Unauthorized`
+`{"Message":"Authorization has been denied for this request."}`
 
 při POST
 
-```405 Method Not Allowed```
-```{"Message":"The requested resource does not support http method 'POST'."} ```
-
-
-
+`405 Method Not Allowed`
+`{"Message":"The requested resource does not support http method 'POST'."} `

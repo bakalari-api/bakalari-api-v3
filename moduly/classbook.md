@@ -9,9 +9,13 @@ GET /api/3/classbook?from=YYYY-MM-DDTHH:mm:ss.SSS&to=YYYY-MM-DDTHH:mm:ss.SSS
 
 Parametry `from` a `to` určují interval vrácených hodin.
 
-Odpověď obsahuje dny v `Days` a číselník vyučovacích hodin v `Hours`. U hodin v jednotlivých dnech se mohou objevit například pole `Id`, `LessonId`, `Label`, `Notice`, `PrivateNotice`, `Tags`, `Theme`, `ClassBookLevel`, `WeekTheme`, `HourId`, `Date`, `Start`, `Duration`, `HourCaption`, `HourTime`, `Subject`, `Groups`, `EditableGroups`, `ChangeText` a `Supervision`.
+Odpověď obsahuje dny v `Days` a číselník vyučovacích hodin v `Hours`. U hodin v
+jednotlivých dnech se mohou objevit například pole `Id`, `LessonId`, `Label`,
+`Notice`, `PrivateNotice`, `Tags`, `Theme`, `ClassBookLevel`, `WeekTheme`,
+`HourId`, `Date`, `Start`, `Duration`, `HourCaption`, `HourTime`, `Subject`,
+`Groups`, `EditableGroups`, `ChangeText` a `Supervision`.
 
-```json
+```jsonc
 {
   "Days": [
     {
@@ -27,15 +31,24 @@ Odpověď obsahuje dny v `Days` a číselník vyučovacích hodin v `Hours`. U h
           "Theme": "Ukázkové téma",
           "ClassBookLevel": "SecondLevel",
           "HourId": 7,
-          "Subject": {"Id": "1", "Abbrev": "MAT", "Name": "Matematika"},
-          "Groups": [{"ClassId": "1A", "Id": "AA", "Abbrev": "1.A", "Name": "1.A"}],
+          "Subject": { "Id": "1", "Abbrev": "MAT", "Name": "Matematika" },
+          "Groups": [
+            { "ClassId": "1A", "Id": "AA", "Abbrev": "1.A", "Name": "1.A" }
+          ],
           "EditableGroups": ["AA"]
         }
       ]
     }
   ],
   "Hours": [
-    {"Id": 7, "Caption": "5", "BeginTime": "11:50", "EndTime": "12:35", "Start": 710, "Duration": 45}
+    {
+      "Id": 7,
+      "Caption": "5",
+      "BeginTime": "11:50",
+      "EndTime": "12:35",
+      "Start": 710,
+      "Duration": 45
+    }
   ]
 }
 ```
@@ -48,9 +61,10 @@ POST /api/3/classbook/$ID
 "Authorization: Bearer ACCESS_TOKEN"
 ```
 
-`$ID` je identifikátor záznamu třídní knihy a musí odpovídat poli `Id` v těle požadavku.
+`$ID` je identifikátor záznamu třídní knihy a musí odpovídat poli `Id` v těle
+požadavku.
 
-```json
+```jsonc
 {
   "Id": "2026092207AA",
   "LessonId": "20260922070700045",
@@ -61,11 +75,12 @@ POST /api/3/classbook/$ID
   "Tags": [],
   "Theme": "Ukázkové téma",
   "WeekTheme": "",
-  "Groups": [{"Id": "AA", "ClassId": "1A"}]
+  "Groups": [{ "Id": "AA", "ClassId": "1A" }]
 }
 ```
 
-Při úspěchu vrací aktuální přehled třídní knihy ve stejném formátu jako `GET /api/3/classbook`.
+Při úspěchu vrací aktuální přehled třídní knihy ve stejném formátu jako
+`GET /api/3/classbook`.
 
 ## Štítky hodin
 
@@ -74,8 +89,6 @@ GET /api/3/classbook/lessonTags
 "Authorization: Bearer ACCESS_TOKEN"
 ```
 
-```json
-[
-  {"Id": "AA", "Abbreviation": "EC1", "Title": "Projekt"}
-]
+```jsonc
+[{ "Id": "AA", "Abbreviation": "EC1", "Title": "Projekt" }]
 ```

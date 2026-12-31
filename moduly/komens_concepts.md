@@ -5,17 +5,18 @@
 Získá všechny koncepty uživatele
 
 ## Požadavek
+
 ```
 Post /api/3/komens/concepts
 "Content-Type: application/json; charset=utf-8"
 "Authorization: Bearer ACCESS_TOKEN"
 ```
 
-
 ## Odpověď
 
-```3.52.1``` ```200 OK```
-``` jsonc
+`3.52.1` `200 OK`
+
+```jsonc
 {
   "Messages": [
     {
@@ -29,7 +30,7 @@ Post /api/3/komens/concepts
         "Type": "parents",
         "Name": "Jan Novák"
       },
-      "LifeTime": "ToRead", //nullable Enum "ToConfirm", "ToRead", "ToRemoval", "Validity"
+      "LifeTime": "ToRead", // nullable Enum "ToConfirm", "ToRead", "ToRemoval", "Validity"
       "MessageType": "OBECNA",
       "DateFrom": null,
       "DateTo": null,
@@ -55,13 +56,13 @@ Post /api/3/komens/concepts
 ```
 
 ## Chyby
+
 při starém / neplatném ACCESS TOKENU
 
-```401 Unauthorized```
-```{"Message":"Authorization has been denied for this request."}```
+`401 Unauthorized`
+`{"Message":"Authorization has been denied for this request."}`
 
 při POST
 
-```405 Method Not Allowed```
-```{"Message":"The requested resource does not support http method 'POST'."} ```
-
+`405 Method Not Allowed`
+`{"Message":"The requested resource does not support http method 'POST'."} `

@@ -6,7 +6,7 @@
 
 Veškeré otázky, které vracejí nějaký seznam komens, je vrací v tomto formátu.
 
-``` json
+```jsonc
 {
   "Messages": [
     {
@@ -47,26 +47,24 @@ POST /api/3/komens/messages/received
 "Content-Type: application/json"
 "Authorization: Bearer ACCESS_TOKEN"
 ```
-Vrací přijaté komens.
-Vrací výchozí odpověď.
 
+Vrací přijaté komens. Vrací výchozí odpověď.
 
 ```
 POST /api/3/komens/messages/sent
 "Content-Type: application/json"
 "Authorization: Bearer ACCESS_TOKEN"
 ```
-Vrací odeslané komens.
-Vrací výchozí odpověď.
 
+Vrací odeslané komens. Vrací výchozí odpověď.
 
 ```
 POST /api/3/komens/messages/noticeboard
 "Content-Type: application/json"
 "Authorization: Bearer ACCESS_TOKEN"
 ```
-Vrací komens připnuté k noticeboard.
-Vrací výchozí odpověď.
+
+Vrací komens připnuté k noticeboard. Vrací výchozí odpověď.
 
 ### Formát dotazu
 
@@ -97,11 +95,13 @@ Do všech dotazů na seznamy jde dát tělo:
 GET /api/3/komens/messages/{received/sent}/$ID
 "Authorization: Bearer ACCESS_TOKEN"
 ```
-Vrací detail jednoho komens podle kategorie ve formátu jednoho JSON objektu komens.
+
+Vrací detail jednoho komens podle kategorie ve formátu jednoho JSON objektu
+komens.
 
 ### Odpověď
 
-``` json
+```jsonc
 {
   "Message": {
     "$type": "SentMessageWithRecipientsDetail",
@@ -170,7 +170,6 @@ Vrací detail jednoho komens podle kategorie ve formátu jednoho JSON objektu ko
 }
 ```
 
-
 ## Dotaz na označení komens
 
 ```
@@ -178,12 +177,12 @@ PUT /api/3/komens/message/$ID/$TYP
 "Authorization: Bearer ACCESS_TOKEN"
 ```
 
-$TYP | Popis
-:--- | :----
-mark-as-read | Nastavuje komens jako přečtený.
-mark-as-hidden | Skryje komens, aby se neukazoval v seznamu.
-mark-as-unhidden | Odkryje komens v seznamu.
-mark-as-confirmed | Potvrdí zprávu.
+| $TYP              | Popis                                       |
+| :---------------- | :------------------------------------------ |
+| mark-as-read      | Nastavuje komens jako přečtený.             |
+| mark-as-hidden    | Skryje komens, aby se neukazoval v seznamu. |
+| mark-as-unhidden  | Odkryje komens v seznamu.                   |
+| mark-as-confirmed | Potvrdí zprávu.                             |
 
 Vrací prázdnou HTTP odpověď `204`.
 
@@ -193,7 +192,7 @@ Vrací prázdnou HTTP odpověď `204`.
 
 Vrací počet nepřečtených komens v daném seznamu.
 
-``` json
+```jsonc
 0
 ```
 
@@ -203,22 +202,22 @@ Vrací počet nepřečtených komens v daném seznamu.
 GET /api/3/komens/messages/received/unread
 "Authorization: Bearer ACCESS_TOKEN"
 ```
-Vrací počet přijatých komens.
-Vrací výchozí odpověď.
+
+Vrací počet přijatých komens. Vrací výchozí odpověď.
 
 ```
 GET /api/3/komens/messages/noticeboard/unread
 "Authorization: Bearer ACCESS_TOKEN"
 ```
-Vrací počet komens připnutých k noticeboard.
-Vrací výchozí odpověď.
+
+Vrací počet komens připnutých k noticeboard. Vrací výchozí odpověď.
 
 ```
 GET /api/3/komens/concepts/count
 "Authorization: Bearer ACCESS_TOKEN"
 ```
-Vrací počet konceptů.
-Vrací výchozí odpověď.
+
+Vrací počet konceptů. Vrací výchozí odpověď.
 
 ### Vše najednou
 
@@ -226,14 +225,15 @@ Vrací výchozí odpověď.
 GET /api/3/komens/messages/unread
 "Authorization: Bearer ACCESS_TOKEN"
 ```
+
 Vrací počet nepřečtených komens jako JSON:
 
-```json
+```jsonc
 {
-    "ReceivedCount": 0,
-    "NoticeboardCount": 0,
-    "RatingCount": 0,
-    "ApologyCount": 0
+  "ReceivedCount": 0,
+  "NoticeboardCount": 0,
+  "RatingCount": 0,
+  "ApologyCount": 0
 }
 ```
 
@@ -241,12 +241,10 @@ Vrací počet nepřečtených komens jako JSON:
 
 při starém / neplatném ACCESS TOKENU
 
-```401 Unauthorized```
-```{"Message":"Authorization has been denied for this request."}```
+`401 Unauthorized`
+`{"Message":"Authorization has been denied for this request."}`
 
 při POST
 
-```405 Method Not Allowed```
-```{"Message":"The requested resource does not support http method 'POST'."} ```
-
-
+`405 Method Not Allowed`
+`{"Message":"The requested resource does not support http method 'POST'."} `

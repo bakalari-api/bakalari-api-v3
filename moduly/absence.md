@@ -1,6 +1,7 @@
 # Absence
 
 ## Požadavek
+
 ```
 GET /api/3/absence/student
 "Authorization: Bearer ACCESS_TOKEN"
@@ -8,11 +9,12 @@ GET /api/3/absence/student
 
 ## Odpověď
 
-Absence podle dní a podle předmětů
-bez oprávnění ```ShowAbsencePercentage``` vrací prázdné ```AbsencesPerSubject```
+Absence podle dní a podle předmětů bez oprávnění `ShowAbsencePercentage` vrací
+prázdné `AbsencesPerSubject`
 
-```200 OK```
-``` json
+`200 OK`
+
+```jsonc
 {
    "PercentageThreshold":0.18,
    "Absences":[
@@ -47,14 +49,10 @@ bez oprávnění ```ShowAbsencePercentage``` vrací prázdné ```AbsencesPerSubj
 
 při starém / neplatném ACCESS TOKENU
 
-```401 Unauthorized```
-```{"Message":"Authorization has been denied for this request."}```
+`401 Unauthorized`
+`{"Message":"Authorization has been denied for this request."}`
 
 při POST
 
-```405 Method Not Allowed```
-```{"Message":"The requested resource does not support http method 'POST'."} ```
-
-
-
-
+`405 Method Not Allowed`
+`{"Message":"The requested resource does not support http method 'POST'."} `

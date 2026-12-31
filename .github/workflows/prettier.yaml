@@ -1,0 +1,28 @@
+# převážně vzato z
+# https://github.com/marketplace/actions/prettier-action#example-4-dry-run
+
+name: Kontrola formátování Prettier
+
+on:
+  pull_request:
+    branches: "*"
+  push:
+    branches: [main]
+
+jobs:
+  prettier:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: ${{ github.head_ref }}
+          persist-credentials: false
+
+      - name: Kontrola formátování
+        uses: creyD/prettier_action@v4.7.0
+        with:
+          dry: true
+          prettier_options: '--check **/*.{json,md}'

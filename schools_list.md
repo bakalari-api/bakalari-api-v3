@@ -1,6 +1,7 @@
 # Seznam škol
 
-Toto téma bylo diskutováno v [bakalari-api/bakalari-api#38](https://github.com/bakalari-api/bakalari-api/issues/38).
+Toto téma bylo diskutováno v
+[bakalari-api/bakalari-api#38](https://github.com/bakalari-api/bakalari-api/issues/38).
 
 ## Získání seznamu měst
 
@@ -13,7 +14,7 @@ Accept: application/json
 
 ### Odpověď
 
-```json
+```jsonc
 [
   {
     "name": "",
@@ -31,7 +32,7 @@ Accept: application/json
 ]
 ```
 
-bez ```Accept: application/json``` vrací stejná data, jen ve XML struktuře
+bez `Accept: application/json` vrací stejná data, jen ve XML struktuře
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -61,14 +62,15 @@ GET https://sluzby.bakalari.cz/api/v1/municipality/$mesto
 Accept: application/json
 ```
 
-Parametr ```mesto``` musí být správně URL encoded, například
-Benešov u Prahy → Bene%C5%A1ov%20u%20Prahy
+Parametr `mesto` musí být správně URL encoded, například Benešov u Prahy →
+Bene%C5%A1ov%20u%20Prahy
 
-U měst s tečkou ve jméně (*např.: Ostrava-Mar.Hory*) server vrací ```404```, pro platnou odpověď je nutno použít pouze část před tečkou (*Ostrava-Mar*)
+U měst s tečkou ve jméně (_např.: Ostrava-Mar.Hory_) server vrací `404`, pro
+platnou odpověď je nutno použít pouze část před tečkou (_Ostrava-Mar_)
 
 ### Odpověď
 
-```json
+```jsonc
 {
   "name": "beroun",
   "schools": [
@@ -92,7 +94,7 @@ U měst s tečkou ve jméně (*např.: Ostrava-Mar.Hory*) server vrací ```404``
 }
 ```
 
-bez ```Accept: application/json``` vrací stejná data, jen ve XML struktuře
+bez `Accept: application/json` vrací stejná data, jen ve XML struktuře
 
 ```xml
 <municipality
@@ -114,7 +116,7 @@ bez ```Accept: application/json``` vrací stejná data, jen ve XML struktuře
       <name>Manažerská akademie, soukromá střední škola</name>
       <schoolUrl>https://maberoun.bakalari.cz/</schoolUrl>
     </schoolInfo>
-    ... 
+    ...
   </schools>
-</municipality> 
+</municipality>
 ```

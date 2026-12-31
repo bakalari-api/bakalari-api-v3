@@ -1,0 +1,10 @@
+{
+  "name": "bakalari-api-v3",
+  "version": "1.0.0",
+  "scripts": {
+    "format": "prettier -w '**/*.{json,md}'"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

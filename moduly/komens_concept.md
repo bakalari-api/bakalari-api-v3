@@ -5,17 +5,18 @@
 Uloží nový koncept (Rozepsaná komens Zprava)
 
 ## Požadavek
+
 ```
 Post /api/3/komens/concept
 "Content-Type: application/json; charset=utf-8"
 "Authorization: Bearer ACCESS_TOKEN"
 ```
 
-
 ## Tělo
 
-```3.52.1```
-``` jsonc
+`3.52.1`
+
+```jsonc
 {
   "ConceptData": {
     "ConceptId": 12345,
@@ -24,7 +25,7 @@ Post /api/3/komens/concept
     "Text": "<p>text</p>",
     "RecipientType": "U",
     "Recipients": ["ABCDE"],
-    "LifeTime": null, //nullable Enum "ToConfirm", "ToRead", "ToRemoval", "Validity"
+    "LifeTime": null, // nullable Enum "ToConfirm", "ToRead", "ToRemoval", "Validity"
     "DateFrom": null,
     "DateTo": null,
     "PreviousMessageId": null,
@@ -46,29 +47,32 @@ Post /api/3/komens/concept
 
 ## Odpověd
 
-```3.52.1``` ```200 OK```
-``` jsonc
+`3.52.1` `200 OK`
+
+```jsonc
 {
-    "Message":""
+  "Message": ""
 }
 ```
 
 ## Chyby
+
 při starém / neplatném ACCESS TOKENU
 
-```401 Unauthorized```
-```{"Message":"Authorization has been denied for this request."}```
+`401 Unauthorized`
+`{"Message":"Authorization has been denied for this request."}`
 
 při GET
 
-```405 Method Not Allowed```
-```{"Message":"The requested resource does not support http method 'GET'."} ```
+`405 Method Not Allowed`
+`{"Message":"The requested resource does not support http method 'GET'."} `
 
 ## Získá koncept
 
 Získá koncept podle ID
 
 ## Požadavek
+
 ```
 Get /api/3/komens/concept/$ID
 "Authorization: Bearer ACCESS_TOKEN"
@@ -76,8 +80,9 @@ Get /api/3/komens/concept/$ID
 
 ## Odpověd
 
-```3.52.1``` ```200 OK```
-``` jsonc
+`3.52.1` `200 OK`
+
+```jsonc
 {
   "Message": {
     "Attachments": [],
@@ -96,7 +101,7 @@ Get /api/3/komens/concept/$ID
       "Type": "student",
       "Name": "Jan Novak"
     },
-    "LifeTime": "ToRead", //nullable Enum "ToConfirm", "ToRead", "ToRemoval", "Validity"
+    "LifeTime": "ToRead", // nullable Enum "ToConfirm", "ToRead", "ToRemoval", "Validity"
     "MessageType": "OBECNA",
     "DateFrom": null,
     "DateTo": null,
@@ -121,13 +126,13 @@ Get /api/3/komens/concept/$ID
 ```
 
 ## Chyby
+
 při starém / neplatném ACCESS TOKENU
 
-```401 Unauthorized```
-```{"Message":"Authorization has been denied for this request."}```
+`401 Unauthorized`
+`{"Message":"Authorization has been denied for this request."}`
 
 při POST
 
-```405 Method Not Allowed```
-```{"Message":"The requested resource does not support http method 'POST'."} ```
-
+`405 Method Not Allowed`
+`{"Message":"The requested resource does not support http method 'POST'."} `
